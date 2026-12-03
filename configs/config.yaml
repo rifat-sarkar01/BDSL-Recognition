@@ -1,0 +1,53 @@
+# Training configuration (converted verbatim from configs/stage_a.json on the
+# author's machine; paths point at the local Phase 4 corpus, which is NOT part
+# of this repository - see data/README.md).
+data:
+  master_index: F:/BDSL/phase4/master_index.csv
+  tensor_root: F:/BDSL/phase4/tensors
+  T: 128
+  num_classes: 550
+
+training:
+  seed: 42
+  batch_size: 64
+  eval_batch_size: 128
+  epochs: 30
+  lr: 0.001
+  weight_decay: 0.0001
+  label_smoothing: 0.1
+  patience: 5
+  time_cap_min: 25
+  num_threads: 12
+  interop_threads: 2
+  grad_clip: 1.0
+
+augmentation:
+  flip_p: 0.5
+  time_warp_p: 0.7
+  time_warp_range: [0.9, 1.1]
+  rotation_deg: 12.0
+  scale_range: [0.9, 1.1]
+  shear_range: [-0.1, 0.1]
+  translation_std: 0.03
+  frame_drop_p: 0.05
+  one_hand_dropout_p: 0.10
+  noise_sigma: 0.02
+
+models:
+  bigru:
+    hidden: 128
+    layers: 2
+    dropout: 0.3
+  tcn_gru:
+    channels: 128
+    dilations: [1, 2, 4]
+    kernel: 3
+    gru_hidden: 128
+    gru_layers: 2
+    dropout: 0.3
+  transformer:
+    d_model: 128
+    nhead: 4
+    layers: 4
+    ff: 256
+    dropout: 0.1

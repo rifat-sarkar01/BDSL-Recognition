@@ -1,0 +1,24 @@
+data/raw/
+data/processed/
+*.npy
+*.npz
+*.h5
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# --- additions for this project (never commit) ---
+# API keys (LLM stage)
+.env
+# logs, caches, evaluation outputs
+runs/
+*.egg-info/
+.pytest_cache/
+# keep the clearly-labelled SYNTHETIC smoke-test sample
+!data/sample/*.npy
